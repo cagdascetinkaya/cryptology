@@ -1,0 +1,141 @@
+/* ===== RESET & BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0a0e17;color:#e0e0e0;min-height:100vh}
+.hidden{display:none!important}
+.screen{width:100%;min-height:100vh}
+button{cursor:pointer;border:none;border-radius:6px;padding:6px 14px;font-size:.85rem;font-weight:600;transition:.2s}
+input,select,textarea{background:#151b2b;border:1px solid #2a3050;color:#e0e0e0;border-radius:6px;padding:6px 10px;font-size:.85rem;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#00d4ff}
+textarea{resize:vertical;width:100%}
+
+/* ===== GİRİŞ ===== */
+#login-screen{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a0e17 0%,#1a1040 50%,#0a0e17 100%)}
+.login-box{background:#12172490;backdrop-filter:blur(16px);border:1px solid #2a3060;border-radius:16px;padding:48px 40px;text-align:center;width:380px;max-width:92vw}
+.login-box h1{font-size:2rem;background:linear-gradient(135deg,#00d4ff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.login-box p{color:#8899aa;margin-bottom:24px;font-size:.95rem}
+.login-box input{width:100%;margin-bottom:12px;padding:12px;font-size:1rem}
+.login-box button{width:100%;padding:14px;font-size:1.05rem;background:linear-gradient(135deg,#00d4ff,#a855f7);color:#fff;border-radius:8px}
+.login-box button:hover{opacity:.9;transform:translateY(-1px)}
+
+/* ===== HEADER ===== */
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:#0e1322;border-bottom:1px solid #1e2540}
+.hdr-left{display:flex;align-items:center;gap:12px}
+.logo{font-weight:700;font-size:1.1rem;background:linear-gradient(135deg,#00d4ff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.badge{background:#1e2540;padding:4px 12px;border-radius:20px;font-size:.78rem;color:#8899aa}
+.badge.admin{background:linear-gradient(135deg,#a855f7,#00d4ff);color:#fff}
+.hdr-right{font-size:.85rem;color:#8899aa}
+
+/* ===== AJAN BARI (minimal) ===== */
+#agentBar{display:flex;align-items:center;gap:8px;padding:6px 20px;background:#0c1020;border-bottom:1px solid #1a2040;overflow-x:auto;flex-wrap:wrap}
+.agent-label{color:#667;font-size:.75rem;font-weight:600;white-space:nowrap}
+#agentTags{display:flex;gap:4px;flex-wrap:wrap}
+.agent-tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.72rem;background:#1a2040;color:#99aacc;border:1px solid #2a3060}
+.agent-tag.admin{background:linear-gradient(135deg,#a855f720,#00d4ff15);border-color:#a855f7;color:#c8a8ff}
+.agent-tag.me{border-color:#00d4ff;color:#00d4ff}
+
+/* ===== ALFABE ŞERİDİ ===== */
+#alphabetStrip{padding:8px 20px;background:#0e1325;border-bottom:1px solid #1e2540;text-align:center}
+.alpha-row{display:flex;justify-content:center;gap:2px;margin:2px 0;flex-wrap:wrap}
+.alpha-row span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;font-size:.7rem;font-weight:700;border-radius:4px;background:#1a2040;color:#8899bb}
+.alpha-row.shifted span{background:linear-gradient(135deg,#a855f730,#00d4ff20);color:#00d4ff}
+
+/* ===== İÇERİK ALANI ===== */
+#content{display:grid;grid-template-columns:1fr 340px;gap:0;flex:1;height:calc(100vh - 110px);overflow:hidden}
+#main-screen{display:flex;flex-direction:column;height:100vh}
+
+/* -- SOHBET -- */
+#chatSection{display:flex;flex-direction:column;overflow:hidden}
+#chatMessages{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+#chatInput{display:flex;gap:6px;padding:10px 12px;background:#0c1020;border-top:1px solid #1e2540}
+#chatInput input[type="text"]{flex:1}
+#chatInput select{width:140px}
+#chatInput input[type="number"]{width:52px}
+#sendBtn{background:linear-gradient(135deg,#00d4ff,#a855f7);color:#fff}
+#sendBtn:hover{opacity:.85}
+
+/* mesaj balonları */
+.msg{padding:8px 12px;border-radius:8px;font-size:.85rem;max-width:80%;animation:fadeIn .2s}
+.msg.system{align-self:center;background:#1a204080;color:#889;font-size:.78rem;text-align:center;max-width:100%}
+.msg.other{align-self:flex-start;background:#1a2040}
+.msg.mine{align-self:flex-end;background:linear-gradient(135deg,#1a2560,#1a2040)}
+.msg .sender{font-weight:700;color:#00d4ff;font-size:.78rem}
+.msg .sender.admin-sender{color:#a855f7}
+.msg .cipher-text{color:#ffd700;word-break:break-all;margin:2px 0}
+.msg .meta{font-size:.68rem;color:#556;margin-top:2px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* -- SAĞ PANEL -- */
+#sidePanel{display:flex;flex-direction:column;overflow-y:auto;border-left:1px solid #1e2540;background:#0c1020}
+.panel-box{padding:14px;border-bottom:1px solid #1e2540}
+.panel-box h3{font-size:.9rem;margin-bottom:8px;color:#aabbdd}
+#decoderResult{margin-top:6px;padding:8px;background:#151b2b;border-radius:6px;color:#0f0;font-family:monospace;font-size:.85rem;word-break:break-all;min-height:24px}
+.dec-row{display:flex;gap:4px;margin-top:6px}
+.dec-row select{width:140px}
+.dec-row input{width:52px}
+#decodeBtn{background:#22c55e;color:#fff}
+#decodeBtn:hover{background:#16a34a}
+
+/* ADMIN */
+.admin-info{font-size:.75rem;color:#889;margin-bottom:6px}
+.admin-group{margin-top:10px;padding-top:8px;border-top:1px solid #1a2040}
+.admin-group strong{display:block;font-size:.78rem;color:#8899bb;margin-bottom:6px}
+.admin-group button{margin:2px;font-size:.78rem;padding:5px 10px;background:#1e2540;color:#ccc}
+.admin-group button:hover{background:#2a3060}
+.admin-group .row{display:flex;gap:4px;margin-bottom:4px;flex-wrap:wrap}
+.admin-group .row input[type="number"]{width:52px}
+.admin-group .row input[type="text"]{flex:1}
+#kickList{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.kick-btn{background:#dc2626!important;color:#fff!important;font-size:.72rem!important;padding:3px 8px!important;border-radius:4px}
+.kick-btn:hover{background:#b91c1c!important}
+
+/* chain admin info */
+.chain-admin-info{background:#151b2b;padding:8px;border-radius:6px;font-size:.78rem;margin:6px 0}
+.chain-admin-info .label{color:#889}
+.chain-admin-info .val{color:#ffd700;font-weight:600}
+
+/* ===== OVERLAY BARLAR (Etkinlik alanları) ===== */
+.overlay-bar{position:fixed;bottom:0;left:0;right:340px;background:#0e1325ee;backdrop-filter:blur(8px);border-top:2px solid #a855f7;padding:14px 24px;z-index:100;max-height:45vh;overflow-y:auto;animation:slideUp .3s}
+.overlay-bar h4{font-size:.95rem;color:#c8a8ff;margin-bottom:6px}
+.overlay-bar .row{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap}
+.overlay-bar .row input[type="text"]{flex:1}
+.overlay-bar .row input[type="number"]{width:52px}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+
+/* isim listesi */
+#namesList{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.name-card{background:#1a2040;border:1px solid #2a3060;border-radius:8px;padding:6px 12px;font-size:.82rem;font-family:monospace;color:#ffd700}
+.name-card.picked{border-color:#a855f7;background:#2a1060;animation:pulse .5s}
+.name-card.revealed{color:#0f0}
+.name-card .real{color:#889;font-size:.72rem;display:block}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+/* ayna */
+.mirror-question{color:#ffd700;font-size:1rem;font-weight:700;margin-bottom:6px}
+#mirrorResults{margin-top:8px}
+.mirror-res{display:flex;gap:10px;padding:4px 0;font-size:.82rem;border-bottom:1px solid #1a2040}
+.mirror-res .ans{color:#ffd700;font-weight:600}
+.mirror-res .correct{color:#22c55e}
+.mirror-res .wrong{color:#dc2626}
+
+/* zincir */
+#chainDisplay{font-size:.85rem}
+.chain-encrypted{color:#ffd700;font-size:1.1rem;font-weight:700;background:#1a2040;padding:10px 16px;border-radius:8px;margin:8px 0;word-break:break-all;text-align:center}
+.chain-info{color:#889;font-size:.78rem;margin:4px 0}
+.chain-solved-banner{background:linear-gradient(135deg,#22c55e30,#00d4ff20);border:1px solid #22c55e;border-radius:8px;padding:12px;text-align:center;margin:8px 0;font-size:.95rem;color:#22c55e;font-weight:700;animation:fadeIn .3s}
+.chain-auth-msg{color:#a855f7;font-weight:700;font-size:.9rem;margin-bottom:6px}
+#chainSendBtn{background:linear-gradient(135deg,#a855f7,#00d4ff);color:#fff}
+#chainGuessBtn{background:#22c55e;color:#fff}
+#chainGuessBtn:hover{background:#16a34a}
+.chain-wrong-flash{animation:wrongShake .3s}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  #content{grid-template-columns:1fr}
+  #sidePanel{max-height:40vh}
+  .overlay-bar{max-height:50vh;right:0}
+}
+
+/* ===== KICKED OVERLAY ===== */
+#kickedOverlay{position:fixed;inset:0;background:#0a0e17ee;display:flex;align-items:center;justify-content:center;z-index:9999}
+#kickedOverlay div{text-align:center;font-size:1.5rem;color:#dc2626}

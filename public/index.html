@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dijital Enigma — Şifreli İletişim Ağı v3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== GİRİŞ EKRANI ===== -->
+  <div id="login-screen" class="screen">
+    <div class="login-box">
+      <h1>🔐 Dijital Enigma</h1>
+      <p>Şifreli İletişim Ağı</p>
+      <input id="nameInput" type="text" placeholder="Ajan adınızı girin..." maxlength="20" autocomplete="off" />
+      <input id="passInput" type="password" placeholder="Şifre (admin için)" autocomplete="off" />
+      <button id="joinBtn">Ağa Katıl</button>
+    </div>
+  </div>
+
+  <!-- ===== ANA EKRAN ===== -->
+  <div id="main-screen" class="screen hidden">
+    <!-- HEADER -->
+    <header>
+      <div class="hdr-left">
+        <span class="logo">🔐 Dijital Enigma</span>
+        <span id="userBadge" class="badge"></span>
+      </div>
+      <div class="hdr-right">
+        <span id="onlineCount">0</span> ajan çevrimiçi
+      </div>
+    </header>
+
+    <!-- AJAN LİSTESİ — minimal yatay bar -->
+    <div id="agentBar">
+      <span class="agent-label">Ajanlar:</span>
+      <div id="agentTags"></div>
+    </div>
+
+    <!-- ALFABE ŞERİDİ (toggle) -->
+    <div id="alphabetStrip" class="hidden">
+      <div id="alphabetNormal" class="alpha-row"></div>
+      <div id="alphabetShifted" class="alpha-row shifted"></div>
+    </div>
+
+    <!-- İÇERİK -->
+    <div id="content">
+      <!-- SOL: SOHBET -->
+      <section id="chatSection">
+        <div id="chatMessages"></div>
+        <!-- Mesaj gönder -->
+        <div id="chatInput">
+          <input id="msgInput" type="text" placeholder="Mesajınızı yazın..." autocomplete="off" />
+          <select id="cipherSelect">
+            <option value="caesar">Sezar</option>
+            <option value="mirror">Ayna</option>
+            <option value="reverse">Ters</option>
+            <option value="a1z26">Rakam (A1Z26)</option>
+            <option value="wordreverse">Kelime Ters</option>
+            <option value="railfence">Çit Şifresi</option>
+            <option value="morse">Morse</option>
+            <option value="vigenere">Vigenère</option>
+            <option value="polybios">Polybios</option>
+            <option value="binary">Binary</option>
+            <option value="keyword">Anahtar Kelime</option>
+            <option value="xor">XOR</option>
+          </select>
+          <input id="shiftInput" type="number" value="3" min="1" max="28" title="Kaydırma" />
+          <input id="keywordInput" type="text" placeholder="Anahtar kelime..." class="hidden" style="width:120px" />
+          <button id="sendBtn">Gönder</button>
+        </div>
+      </section>
+
+      <!-- SAĞ: Panel alanı -->
+      <aside id="sidePanel">
+        <!-- ŞİFRE ÇÖZÜCÜ -->
+        <div id="decoderBox" class="panel-box">
+          <h3>🔓 Şifre Çözücü</h3>
+          <textarea id="decoderInput" rows="2" placeholder="Şifreli metni yapıştırın..."></textarea>
+          <div class="dec-row">
+            <select id="decCipher"><option value="caesar">Sezar</option><option value="mirror">Ayna</option><option value="reverse">Ters</option><option value="a1z26">Rakam (A1Z26)</option><option value="wordreverse">Kelime Ters</option><option value="railfence">Çit Şifresi</option><option value="morse">Morse</option><option value="vigenere">Vigenère</option><option value="polybios">Polybios</option><option value="binary">Binary</option><option value="keyword">Anahtar Kelime</option><option value="xor">XOR</option></select>
+            <input id="decShift" type="number" value="3" min="1" max="28" />
+            <input id="decKeyword" type="text" placeholder="Anahtar..." class="hidden" style="width:90px" />
+            <button id="decodeBtn">Çöz</button>
+          </div>
+          <div id="decoderResult"></div>
+        </div>
+
+        <!-- ADMIN PANELİ -->
+        <div id="adminPanel" class="panel-box hidden">
+          <h3>👑 Admin Paneli</h3>
+          <div id="adminInfo" class="admin-info"></div>
+
+          <div class="admin-group">
+            <strong>Sohbet Kontrol</strong>
+            <button id="toggleChatBtn">🔇 Mesajı Kapat</button>
+            <button id="toggleAdminBtn">👑 Admin Modu</button>
+            <button id="clearChatBtn">🗑️ Sohbeti Temizle</button>
+          </div>
+
+          <div class="admin-group">
+            <strong>Görünürlük</strong>
+            <button id="toggleDecoderBtn">🔒 Şifre Çözücüyü Gizle</button>
+          </div>
+
+          <div class="admin-group">
+            <strong>Alfabe Şeridi</strong>
+            <input id="adminAlphaShift" type="number" value="3" min="1" max="28" />
+            <button id="showAlphaBtn">Göster</button>
+            <button id="hideAlphaBtn">Gizle</button>
+          </div>
+
+          <div class="admin-group">
+            <strong>📝 İsim Etkinliği</strong>
+            <div class="row"><input id="nameShift" type="number" value="3" min="1" max="28" /><button id="startNamesBtn">Başlat</button><button id="stopNamesBtn">Bitir</button></div>
+            <button id="randomPickBtn">🎲 Rastgele Seç</button>
+            <button id="revealNamesBtn">🔓 İsimleri Aç</button>
+          </div>
+
+          <div class="admin-group">
+            <strong>🪞 Ayna Oyunu</strong>
+            <div class="row"><input id="mirrorWord" type="text" placeholder="Kelime..." /><input id="mirrorShift" type="number" value="3" min="1" max="28" /></div>
+            <button id="startMirrorBtn">🪞 Başlat</button>
+            <button id="revealMirrorsBtn">🔓 Aynaları Aç</button>
+            <button id="stopMirrorBtn">Bitir</button>
+          </div>
+
+          <div class="admin-group">
+            <strong>⛓️ Zincir Yarışması</strong>
+            <button id="startChainBtn">🔥 Başlat</button>
+            <div id="chainAdminInfo" class="chain-admin-info hidden"></div>
+            <button id="authorizeChainBtn" class="hidden">✅ Yetkilendir</button>
+            <button id="stopChainBtn" class="hidden">🛑 Yarışmayı Bitir</button>
+          </div>
+
+          <div class="admin-group">
+            <strong>Kullanıcıları At</strong>
+            <div id="kickList"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- OVERLAY ALANLARI -->
+    <!-- İsim etkinliği alanı -->
+    <div id="nameActivityBar" class="overlay-bar hidden">
+      <h4>📝 İsim Şifreleme</h4>
+      <p id="nameInstructions"></p>
+      <div class="row"><input id="nameEncInput" type="text" placeholder="Şifreli isminiz..." /><button id="submitNameBtn">Gönder</button></div>
+      <div id="namesList"></div>
+    </div>
+
+    <!-- Ayna oyunu alanı -->
+    <div id="mirrorBar" class="overlay-bar hidden">
+      <h4>🪞 Ayna Oyunu</h4>
+      <p id="mirrorQ" class="mirror-question"></p>
+      <div class="row"><input id="mirrorAnsInput" type="text" placeholder="Cevabınız..." /><button id="mirrorLockBtn">🔒 Kilitle</button></div>
+      <div id="mirrorResults"></div>
+    </div>
+
+    <!-- Zincir Yarışması alanı -->
+    <div id="chainBar" class="overlay-bar hidden">
+      <h4>⛓️ Zincir Yarışması</h4>
+      <div id="chainDisplay"></div>
+      <!-- Yetkili kişi gönderim alanı -->
+      <div id="chainSendArea" class="hidden">
+        <p class="chain-auth-msg">✨ Sıra sende! Bir mesaj şifrele ve gönder:</p>
+        <input id="chainMsgInput" type="text" placeholder="Mesajınızı yazın..." />
+        <div class="row">
+          <select id="chainCipher"><option value="caesar">Sezar</option><option value="mirror">Ayna</option><option value="reverse">Ters</option><option value="a1z26">Rakam (A1Z26)</option><option value="wordreverse">Kelime Ters</option><option value="railfence">Çit Şifresi</option><option value="morse">Morse</option><option value="vigenere">Vigenère</option><option value="polybios">Polybios</option><option value="binary">Binary</option><option value="keyword">Anahtar Kelime</option><option value="xor">XOR</option></select>
+          <input id="chainShift" type="number" value="3" min="1" max="28" />
+          <input id="chainKeyword" type="text" placeholder="Anahtar..." class="hidden" style="width:90px" />
+          <button id="chainSendBtn">🔗 Şifrele & Gönder</button>
+        </div>
+      </div>
+      <!-- Çözüm denemesi -->
+      <div id="chainGuessArea" class="hidden">
+        <div class="row"><input id="chainGuessInput" type="text" placeholder="Çözümünüzü yazın..." /><button id="chainGuessBtn">🏆 Çözümü Gönder</button></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
